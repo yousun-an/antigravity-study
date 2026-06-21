@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영어영문학과 세미나 만족도 조사</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1>세미나 만족도 조사 📝</h1>
+            <p>영어영문학과 세미나에 참여해주셔서 감사합니다. 더 나은 세미나를 위해 소중한 의견을 들려주세요.</p>
+        </header>
+
+        <form id="surveyForm" class="survey-form">
+            <!-- 1. 참가자 인증 -->
+            <section class="form-section fade-in">
+                <h2>1. 참가자 확인</h2>
+                <div class="form-group">
+                    <label for="studentId">학번 <span class="required">*</span></label>
+                    <input type="text" id="studentId" name="studentId" placeholder="예: 20231234" required pattern="\d{8}" title="8자리 숫자를 입력해주세요.">
+                </div>
+                <div class="form-group">
+                    <label for="studentName">이름 <span class="required">*</span></label>
+                    <input type="text" id="studentName" name="studentName" placeholder="홍길동" required>
+                </div>
+            </section>
+
+            <!-- 2. 통계 데이터 -->
+            <section class="form-section fade-in delay-1">
+                <h2>2. 기본 정보</h2>
+                <div class="form-group">
+                    <label>학년 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="grade" value="1" required> <span>1학년</span></label>
+                        <label class="radio-label"><input type="radio" name="grade" value="2"> <span>2학년</span></label>
+                        <label class="radio-label"><input type="radio" name="grade" value="3"> <span>3학년</span></label>
+                        <label class="radio-label"><input type="radio" name="grade" value="4"> <span>4학년</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>참여 방식 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="participation" value="offline" required> <span>오프라인</span></label>
+                        <label class="radio-label"><input type="radio" name="participation" value="online"> <span>온라인</span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 세미나 진행 만족도 -->
+            <section class="form-section fade-in delay-2">
+                <h2>3. 세미나 진행 만족도</h2>
+                <p class="section-desc">1점(매우 불만족) ~ 5점(매우 만족)</p>
+                
+                <div class="form-group rating-group">
+                    <label>주제 선정의 유익함 <span class="required">*</span></label>
+                    <div class="scale-group">
+                        <label><input type="radio" name="ratingSubject" value="1" required><span>1</span></label>
+                        <label><input type="radio" name="ratingSubject" value="2"><span>2</span></label>
+                        <label><input type="radio" name="ratingSubject" value="3"><span>3</span></label>
+                        <label><input type="radio" name="ratingSubject" value="4"><span>4</span></label>
+                        <label><input type="radio" name="ratingSubject" value="5"><span>5</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group rating-group">
+                    <label>장소(온/오프라인) 환경 <span class="required">*</span></label>
+                    <div class="scale-group">
+                        <label><input type="radio" name="ratingLocation" value="1" required><span>1</span></label>
+                        <label><input type="radio" name="ratingLocation" value="2"><span>2</span></label>
+                        <label><input type="radio" name="ratingLocation" value="3"><span>3</span></label>
+                        <label><input type="radio" name="ratingLocation" value="4"><span>4</span></label>
+                        <label><input type="radio" name="ratingLocation" value="5"><span>5</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group rating-group">
+                    <label>진행 속도 및 시간 분배 <span class="required">*</span></label>
+                    <div class="scale-group">
+                        <label><input type="radio" name="ratingSpeed" value="1" required><span>1</span></label>
+                        <label><input type="radio" name="ratingSpeed" value="2"><span>2</span></label>
+                        <label><input type="radio" name="ratingSpeed" value="3"><span>3</span></label>
+                        <label><input type="radio" name="ratingSpeed" value="4"><span>4</span></label>
+                        <label><input type="radio" name="ratingSpeed" value="5"><span>5</span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 이벤트 만족도 -->
+            <section class="form-section fade-in delay-3">
+                <h2>4. 이벤트 만족도 (선택)</h2>
+                
+                <div class="form-group rating-group">
+                    <label>이벤트 흥미도</label>
+                    <div class="scale-group">
+                        <label><input type="radio" name="eventInterest" value="1"><span>1</span></label>
+                        <label><input type="radio" name="eventInterest" value="2"><span>2</span></label>
+                        <label><input type="radio" name="eventInterest" value="3"><span>3</span></label>
+                        <label><input type="radio" name="eventInterest" value="4"><span>4</span></label>
+                        <label><input type="radio" name="eventInterest" value="5"><span>5</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group rating-group">
+                    <label>이벤트 난이도</label>
+                    <div class="scale-group">
+                        <label><input type="radio" name="eventDifficulty" value="1"><span>1 (쉬움)</span></label>
+                        <label><input type="radio" name="eventDifficulty" value="2"><span>2</span></label>
+                        <label><input type="radio" name="eventDifficulty" value="3"><span>3</span></label>
+                        <label><input type="radio" name="eventDifficulty" value="4"><span>4</span></label>
+                        <label><input type="radio" name="eventDifficulty" value="5"><span>5 (어려움)</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventFeedback">이벤트 관련 아쉬웠던 점</label>
+                    <textarea id="eventFeedback" name="eventFeedback" rows="3" placeholder="자유롭게 남겨주세요."></textarea>
+                </div>
+            </section>
+
+            <!-- 5. 종합 건의사항 -->
+            <section class="form-section fade-in delay-4">
+                <h2>5. 종합 의견 및 건의 (선택)</h2>
+                
+                <div class="form-group">
+                    <label for="nextTopic">다음 세미나 주제 제안</label>
+                    <input type="text" id="nextTopic" name="nextTopic" placeholder="예: 영문학사 개괄, 번역 실습 등">
+                </div>
+
+                <div class="form-group">
+                    <label for="generalFeedback">학생회에 바라는 점</label>
+                    <textarea id="generalFeedback" name="generalFeedback" rows="4" placeholder="학생회 운영이나 앞으로 바라는 점을 적어주세요."></textarea>
+                </div>
+            </section>
+
+            <div class="submit-wrapper fade-in delay-5">
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span class="btn-text">제출하기</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </div>
+        </form>
+
+        <!-- 완료 화면 -->
+        <div id="successScreen" class="success-screen hidden">
+            <div class="success-icon">🎉</div>
+            <h2>제출이 완료되었습니다!</h2>
+            <p>소중한 의견을 바탕으로 더 발전하는 영어영문학과 학생회가 되겠습니다.</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
